@@ -1,0 +1,46 @@
+VTP (VLAN Trunking Protocol) & STP (Spanning Tree Protocol)
+VTP (VLAN Trunking Protocol) Configuration
+VTP allows you to create VLANs on the VTP Server, and they will automatically sync to all VTP Clients over Trunk links.
+
+1. Configure VTP Server
+
+SW-Core> enable
+SW-Core# configure terminal
+SW-Core(config)# hostname SW-Core
+
+! Configure Trunking on links connecting to SW-Access1 and SW-Access2
+SW-Core(config)# interface range gigabitEthernet 0/1 - 2
+SW-Core(config-if-range)# switchport mode trunk
+SW-Core(config-if-range)# exit
+
+! Configure VTP Server
+SW-Core(config)# vtp mode server
+SW-Core(config)# vtp domain ccna.lab
+SW-Core(config)# vtp password cisco123
+SW-Core(config)# vtp version 2
+
+! Create VLANs (These will sync to the client switches)
+SW-Core(config)# vlan 10
+SW-Core(config-vlan)# name SALES
+SW-Core(config-vlan)# vlan 20
+SW-Core(config-vlan)# name IT
+SW-Core(config-vlan)# end
+SW-Core# write memory
+
+2.Configure VTP Clients
+SW-Access1> enable
+SW-Access1# configure terminal
+SW-Access1(config)# hostname SW-Access1
+
+! Trunk link towards Core Switch
+SW-Access1(config)# interface gigabitEthernet 0/1
+SW-Access1(config-if)# switchport mode trunk
+SW-Access1(config-if)# exit
+
+! Configure VTP Client
+SW-Access1(config)# vtp mode client
+SW-Access1(config)# vtp domain ccna.lab
+SW-Access1(config)# vtp password cisco123
+SW-Access1(config)# end
+SW-Access1# write memory
+
