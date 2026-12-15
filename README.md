@@ -70,8 +70,3 @@ transport input ssh: Blocks insecure Telnet and allows only encrypted SSH connec
 
 login local: Forces SSH users to authenticate using the local username and password created on the switch.
 
-
-
-
-
-
