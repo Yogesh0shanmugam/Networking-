@@ -41,3 +41,37 @@ SW1(config)# interface fastEthernet 0/2
 SW1(config-if)# switchport mode access
 SW1(config-if)# switchport access vlan 20
 SW1(config-if)# exit
+
+Configure Management IP & SSH on Switch
+
+! Assign an IP address for remote management
+SW1(config)# interface vlan 10
+SW1(config-if)# ip address 192.168.10.2 255.255.255.0
+SW1(config-if)# no shutdown
+SW1(config-if)# exit
+SW1(config)# ip default-gateway 192.168.10.1
+
+! Enable SSH for secure remote login
+SW1(config)# ip domain-name ccna.local
+SW1(config)# crypto key generate rsa modulus 1024
+SW1(config)# ip ssh version 2
+SW1(config)# username admin privilege 15 secret Cisco123
+SW1(config)# enable secret Admin123
+
+SW1(config)# line vty 0 4
+SW1(config-line)# transport input ssh
+SW1(config-line)# login local
+SW1(config-line)# end
+SW1# write memory
+
+crypto key generate rsa: Generates encryption keys required for SSH.
+
+transport input ssh: Blocks insecure Telnet and allows only encrypted SSH connections.
+
+login local: Forces SSH users to authenticate using the local username and password created on the switch.
+
+
+
+
+
+
