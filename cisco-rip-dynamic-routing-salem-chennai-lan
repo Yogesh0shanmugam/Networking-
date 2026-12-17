@@ -1,0 +1,64 @@
+Cisco Packet Tracer practical lab demonstrating Dynamic Routing (RIP) between Salem Company (LAN ONE) and Chennai Company (LAN TWO) with default gateways and WAN link.
+Configure Router0 (Salem Company).
+enable
+configure terminal
+
+! Configure LAN Gateway interface
+interface gigabitEthernet 0/0
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+ exit
+
+! Configure WAN link to Chennai Router1
+interface gigabitEthernet 0/1
+ ip address 10.0.0.1 255.255.255.0
+ no shutdown
+ exit
+
+! Enable RIP dynamic routing
+router rip
+ version 2
+ no auto-summary
+ network 192.168.1.0
+ network 10.0.0.0
+ end
+Configure Router1 (Chennai Company)
+enable
+configure terminal
+
+! Configure WAN link from Salem Router0
+interface gigabitEthernet 0/1
+ ip address 10.0.0.2 255.255.255.0
+ no shutdown
+ exit
+
+! Configure LAN Gateway interface
+interface gigabitEthernet 0/0
+ ip address 192.168.2.1 255.255.255.0
+ no shutdown
+ exit
+
+! Enable RIP dynamic routing
+router rip
+ version 2
+ no auto-summary
+ network 192.168.2.0
+ network 10.0.0.0
+ end
+Verification Commands;
+show ip route
+show ip protocols
+# Dynamic Routing (RIP) Practical Lab — Salem & Chennai LANs
+
+This repository documents a Cisco Packet Tracer practical session configuring **RIP (Routing Information Protocol)** dynamic routing to connect two branch networks: **Salem Company (LAN ONE)** and **Chennai Company (LAN TWO)** over a point-to-point link (`10.0.0.0/24`).
+
+## Topology Overview
+- **Salem Company (`Router0` + `Switch0` — LAN ONE):** Hosts `PC1` (`192.168.1.10`) and `PC2` (`192.168.1.20`) using gateway `192.168.1.1`.
+- **WAN Link:** `Router0` (`10.0.0.1`) connected to `Router1` (`10.0.0.2`).
+- **Chennai Company (`Router1` + `Switch1` — LAN TWO):** Hosts `PC3` (`192.168.2.10`) and `PC4` (`192.168.2.20`) using gateway `192.168.2.1`.
+
+## Configuration Steps
+1. Assign static IP addresses, subnet masks (`255.255.255.0`), and default gateways on `PC1`–`PC4`.
+2. Configure LAN gateway and WAN interfaces on `Router0` and `Router1` and bring interfaces up with `no shutdown`.
+3. Enable `router rip` (version 2, `no auto-summary`) and advertise directly connected networks (`192.168.1.0`, `192.168.2.0`, and `10.0.0.0`).
+4. Verify learned routes with `show ip route` and test end-to-end reachability using `ping`.
