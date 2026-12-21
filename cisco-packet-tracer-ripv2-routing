@@ -1,1 +1,59 @@
+# Cisco Packet Tracer: RIPv2 Dynamic Routing Topology
 
+This project demonstrates the configuration, verification, and troubleshooting of **Routing Information Protocol version 2 (RIPv2)** across a multi-router network topology in **Cisco Packet Tracer**.
+
+## Network Topology
+![RIPv2 Network Topology](topology.png)
+
+### Devices Used
+* **Routers:** 3x PT8200 Routers (`Router3`, `Router5`, `Router4`)
+* **Switches:** 4x Cisco 2960-24TT Switches (`Switch3`, `Switch4`, `Switch5`, and access switches)
+* **End Devices:** 5x PCs (`PC0`, `PC1`, `PC2`, `PC3`, `PC4`)
+* **Networks Configured:** `10.0.0.0` to `20.1.1.0` subnets
+
+---
+
+## Step-by-Step Configuration
+
+### Step 1: End-Device (PC) IP Configuration
+Assign each PC an IPv4 address, subnet mask, and the corresponding router interface IP as its **Default Gateway**:
+* Go to **PC > Desktop > IP Configuration**
+* Enter the respective **IPv4 Address**, **Subnet Mask**, and **Default Gateway**.
+
+### Step 2: Router Interface Configuration
+Assign IP addresses to all LAN (switch-facing) and WAN (router-to-router) interfaces and bring them up using `no shutdown`:
+
+```text
+enable
+configure terminal
+interface <interface-name>
+ip address <router-ip> <subnet-mask>
+no shutdown
+exit
+Configure RIPv2 on All Routers
+Enable RIPv2, 
+disable auto-summarization, and advertise each router's directly connected major classful network
+Configure RIPv2 on All Routers
+enable
+configure terminal
+router rip
+version 2
+no auto-summary
+network <major-network-address>
+end
+write memory
+Router3: Advertise connected networks (10.0.0.0 – 13.0.0.0)
+
+Router5: Advertise connected networks (13.0.0.0 – 17.0.0.0)
+
+Router4: Advertise connected networks (17.0.0.0 – 20.0.0.0)
+Verification & Testing
+Check Interface Status:
+show ip interface brief
+Verify RIP Protocol Settings:
+show ip protocols
+Check the Routing Table:
+show ip route
+End-to-End Connectivity Test:
+From any PC's Command Prompt, run
+ping <destination-pc-ip>
