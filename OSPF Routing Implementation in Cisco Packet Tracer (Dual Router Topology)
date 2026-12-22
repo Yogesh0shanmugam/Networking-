@@ -1,1 +1,49 @@
+Step 1: Build the Topology in Cisco Packet Tracer
+Place two PT8200 routers (Router0, Router1), two 2960-24TT switches (Switch0, Switch1), and four PCs (PC0, PC1, PC2, PC3).
+Connect Router0 and Router1 using a serial/WAN cable (11.0.0.0 link).
+Connect Router0 to Switch0, and connect PC0 and PC1 to Switch0.
+Connect Router1 to Switch1, and connect PC2 and PC3 to Switch1.
+Configure Router Interfaces & OSPF on Router0
+
+Example interface names (GigabitEthernet0/0 and Serial0/1/0) unga Packet Tracer port-ku thagundha pola change pannikonga
+enable
+configure terminal
+interface GigabitEthernet0/0
+ ip address 10.1.1.1 255.255.255.0
+ no shutdown
+exit
+interface Serial0/1/0
+ ip address 11.0.0.1 255.255.255.252
+ no shutdown
+exit
+router ospf 1
+ router-id 1.1.1.1
+ network 10.1.1.0 0.0.0.255 area 0
+ network 11.0.0.0 0.0.0.3 area 0
+end
+write memory
+
+Configure Router Interfaces & OSPF on Router1
+
+enable
+configure terminal
+interface GigabitEthernet0/0
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+exit
+interface Serial0/1/0
+ ip address 11.0.0.2 255.255.255.252
+ no shutdown
+exit
+router ospf 1
+ router-id 2.2.2.2
+ network 192.168.1.0 0.0.0.255 area 0
+ network 11.0.0.0 0.0.0.3 area 0
+end
+write memory
+Verify OSPF & End-to-End Connectivity
+Router CLI-la show ip ospf neighbor run panni neighbor state FULL irukka-nu check pannunga.
+show ip route run panni O (OSPF) routes learn aagirukka-nu verify pannunga.
+PC0 command prompt-la ping 192.168.1.2 (allen 192.168.1.3) koduthu reply varudha-nu confirm pannunga.
+
 
