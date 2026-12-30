@@ -1,0 +1,37 @@
+Cisco Packet Tracer lab topology implementing AAA (Authentication, Authorization, and Accounting) using a Router, Switch, AAA Server, and client endpoints on the 10.1.1.0/24 network.
+# Cisco Packet Tracer: AAA Network Topology
+
+A Cisco Packet Tracer lab demonstrating **AAA (Authentication, Authorization, and Accounting)** network security on a local `10.1.1.0/24` subnet.
+
+## Topology Overview
+
+The topology shown in the Packet Tracer workspace includes:
+
+| Device | Model / Type | IP Address | Role in Topology |
+| :--- | :--- | :--- | :--- |
+| **Router0** | PT8200 | `10.1.1.1` | Gateway / Network device secured with AAA |
+| **Switch0** | 2960-24TT | — | Layer 2 switch connecting endpoints, router, and server |
+| **Server0** | Server-PT | `10.1.1.100` | Centralized AAA (RADIUS / TACACS+) server |
+| **PC0** | PC-PT | `10.1.1.2` | Client workstation |
+| **Laptop0** | Laptop-PT | `10.1.1.3` | Client laptop |
+
+## Network Addressing
+
+* **Subnet:** `10.1.1.0/24` (e.g., `255.255.255.0`)
+* **Default Gateway:** `10.1.1.1` (`Router0`)
+* **AAA Server:** `10.1.1.100` (`Server0`)
+* **Client Hosts:** `10.1.1.2` (`PC0`), `10.1.1.3` (`Laptop0`)
+
+## Lab Objectives
+
+* Assign static IP addresses across the `10.1.1.0/24` network and verify connectivity.
+* Configure **Server0** (`10.1.1.100`) with AAA user credentials and a shared secret key.
+* Enable `aaa new-model` on **Router0** (`10.1.1.1`) and point authentication/authorization/accounting to the AAA server (with local fallback if needed).
+* Test administrative login and access control from client devices.
+
+## Repository Contents
+
+* `topology.pkt` — Cisco Packet Tracer project file *(replace with your actual `.pkt` filename)*
+* `images/topology.png` — Screenshot of the network layout
+* `configs/router0-running-config.txt` — Router configuration export *(optional)*
+* `README.md` — Lab documentation
