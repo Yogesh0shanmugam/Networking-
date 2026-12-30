@@ -1,0 +1,72 @@
+# Cisco Packet Tracer: DNS Server and Web Server Network Topology
+
+This repository contains a Cisco Packet Tracer network topology implementing a local network with a **DNS (Domain Name System) Server** and a **Web Server (HTTP/HTTPS)** connected via a Switch and Router to a client PC.
+
+## 📌 Topology Overview
+
+The network topology consists of:
+- **1 Client PC** (`PC1`): Sends requests to access the website via domain name.
+- **1 DNS Server** (`Server-PT dns`): Resolves domain names (e.g., `www.example.local` or `www.myserver.com`) to Web Server IP.
+- **1 Web Server** (`Server-PT Server2`): Hosts a web page (HTTP/HTTPS).
+- **1 Switch** (`2960-24TT Switch1`): Interconnects end devices within the local network.
+- **1 Router** (`PT8200 Router1`): Gateway router connecting network segments.
+
+---
+
+## 🛠️ Network Addressing Table (Suggested Configuration)
+
+| Device Name | Interface | IP Address | Subnet Mask | Default Gateway | DNS Server IP |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Router1** | Gig0/0 (or Fa0/0) | `192.168.1.1` | `255.255.255.0` | N/A | N/A |
+| **Server-PT dns** | FastEthernet0 | `192.168.1.10` | `255.255.255.0` | `192.168.1.1` | `127.0.0.1` (or self) |
+| **Server2 (Web)** | FastEthernet0 | `192.168.1.20` | `255.255.255.0` | `192.168.1.1` | `192.168.1.10` |
+| **PC1** | FastEthernet0 | `192.168.1.50` | `255.255.255.0` | `192.168.1.1` | `192.168.1.10` |
+
+---
+
+## ⚙️ Configuration Steps
+
+### Step 1: Basic IP Configuration
+Configure IP addresses, Subnet masks, and Gateways on all devices according to the table above.
+- **Crucial:** Ensure **PC1** has the DNS Server IP set to `192.168.1.10`.
+
+### Step 2: Web Server Configuration (`Server2`)
+1. Click on **Server2** -> Go to **Services** -> **HTTP**.
+2. Ensure **HTTP** and **HTTPS** are set to **ON**.
+3. Edit `index.html` (Optional): Add custom text like:
+   ```html
+   <html>
+     <head><title>Welcome to Web Server</title></head>
+     <body bgcolor="#f0f0f0">
+       <h1 align="center">Welcome to My Packet Tracer Web Server!</h1>
+       <p align="center">Hosted successfully via DNS and Web Server Topology.</p>
+     </body>
+   </html>
+   DNS Server Configuration (Server-PT dns)
+Click on Server-PT dns -> Go to Services -> DNS.
+
+Turn DNS Service ON.
+
+Create an A Record:
+
+Name: www.example.local (or www.myserver.com)
+
+Type: A Record
+
+Address: 192.168.1.20 (Web Server IP)
+
+Click Add.
+
+🧪 Testing and Verification
+1. Verify Connectivity (Ping test)
+Open PC1 -> Desktop -> Command Prompt.
+
+Ping DNS Server: ping 192.168.1.10 (Should succeed).
+
+Ping Web Server: ping 192.168.1.20 (Should succeed).
+Access Webpage via Web Browser
+On PC1 -> Go to Desktop -> Open Web Browser.
+
+In URL bar, type: http://www.example.local
+
+Press Go. The custom webpage hosted on Server2 should load successfully.
